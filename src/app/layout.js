@@ -9,8 +9,9 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Karim.dev",
-  description: "Result driven MERN developer",
+  title: "Karim Ullah | Full-Stack Developer",
+  description:
+    "Full-Stack Developer portfolio for Karim Ullah, focused on React, Next.js, TypeScript, Node.js, Express, and MongoDB.",
 };
 
 export default function RootLayout({ children }) {
@@ -20,8 +21,8 @@ export default function RootLayout({ children }) {
       data-theme="dark"
       className={`${inter.className} h-full antialiased`}
     >
-      <body className="min-h-screen">
-          <Navbar />
+      <body className="min-h-screen bg-background text-foreground">
+        <Navbar />
 
         <main>{children}</main>
 

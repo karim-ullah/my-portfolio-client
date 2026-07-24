@@ -1,101 +1,105 @@
-import { Button } from "@heroui/react";
+"use client";
+
 import Image from "next/image";
-import React from "react";
+import { Button } from "@heroui/react";
+import { motion, useReducedMotion } from "framer-motion";
+import { MdOutlineFileDownload } from "react-icons/md";
+import { LuArrowDownRight } from "react-icons/lu";
+import { profile, socials } from "@/data/portfolio";
+import SocialLinks from "@/components/shared/SocialLinks";
+import Link from "next/link";
 
 const Hero = () => {
+  const prefersReducedMotion = useReducedMotion();
+  const motionProps = prefersReducedMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 18 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.5, ease: "easeOut" },
+      };
+
   return (
-    <section className="min-h-screen py-16">
-      <div className="container grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-        {/* left */}
-        <div>
-          <span className="w-2 h-2 rounded-full bg-[#1e293b] px-4 py-1.5 text-sm font-medium border border-[#E2E8F0]">
-            Available for new projects
-          </span>
-          <h5 className="mt-8 mb-2 font-semibold">Hello, I'm</h5>
-          <h1 className="text-6xl md:text-7xl font-extrabold leading-[1.02] mb-5">
-            <span>Karim</span> <span className="text-blue-600">Ullah</span>
+    <section
+      id="home"
+      className="relative isolate flex min-h-screen items-center overflow-hidden pt-24"
+      aria-labelledby="hero-title"
+    >
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_20%,rgba(14,165,233,0.16),transparent_30%),linear-gradient(180deg,#020617_0%,#0f172a_100%)]" />
+      <div className="absolute inset-x-0 bottom-0 -z-10 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+
+      <div className="container grid items-center gap-12 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:py-20">
+        <motion.div {...motionProps}>
+          <p className="inline-flex rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-sm font-medium text-sky-200">
+            Hello, I am
+          </p>
+          <h1
+            id="hero-title"
+            className="mt-6 max-w-3xl text-4xl font-extrabold leading-tight tracking-normal text-white sm:text-5xl lg:text-6xl"
+          >
+            {profile.name}
           </h1>
-
-          <div className="flex items-center gap-2 mb-7">
-            <div className="w-8 h-1 bg-blue-600"></div>
-            <h4 className="text-xl font-semibold">
-              Full Stack MERN & Next.js Developer
-            </h4>
-          </div>
-
-          <p className="mb-10 text-slate-300">
-            I build scalable, high-performance web applications — from <br />{" "}
-            database architecture to polished UIs. 5+ years shipping <br />{" "}
-            products that users love and businesses rely on.
+          <p className="mt-5 max-w-3xl text-lg font-semibold leading-8 text-sky-300">
+            {profile.designation}
+          </p>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
+            {profile.intro}
           </p>
 
-          <div className="space-x-3">
-            <Button className={"bg-blue-600"}>View Projects</Button>
-            <Button className={"border border-foreground"}>Lets Talk</Button>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button
+              as="a"
+              href="#projects"
+              className="h-12 rounded-lg bg-sky-500 px-6 font-semibold text-slate-950"
+              
+            >
+              <Link className="flex items-center gap-2" href={'#projects'}>View Projects <LuArrowDownRight aria-hidden="true" /></Link>
+            </Button>
+            <Button
+              as="a"
+              href={profile.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              variant="bordered"
+              className="h-12 rounded-lg border-white/15 px-6 font-semibold text-white"
+              
+            >
+             <MdOutlineFileDownload aria-hidden="true" /> Download Resume
+            </Button>
           </div>
-        </div>
-        {/* Right */}
-        <div className="relative justify-self-end p-20">
-          <div className="shadow-[0_0_45px_16px_rgba(37,99,235,0.5)] rounded-2xl">
+
+          <SocialLinks socials={socials} className="mt-8" />
+        </motion.div>
+
+        <motion.div
+          className="relative mx-auto w-full max-w-md lg:max-w-lg"
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.97 }}
+          animate={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
+          transition={{ duration: 0.55, ease: "easeOut", delay: 0.1 }}
+        >
+          <div className="relative aspect-square overflow-hidden rounded-lg border border-white/10 bg-white/5 shadow-2xl shadow-slate-950/40">
             <Image
-              className="rounded-2xl"
-              src={
-                "https://images.unsplash.com/photo-1571171637578-41bc2dd41cd2?w=700&h=700&fit=crop&auto=format"
-              }
-              width={400}
-              height={400}
-              alt="hero img"
-            ></Image>
+              src={profile.photo}
+              alt="Professional portrait of Karim Ullah"
+              fill
+              priority
+              sizes="(max-width: 768px) 90vw, 520px"
+              className="object-cover"
+            />
           </div>
-
-          <div className="absolute bottom-25 left-24 bg-slate-900/80 backdrop-blur-md p-4 border border-slate-700/60 rounded-2xl">
-            <div className="flex items-center gap-1.5 mb-2">
-              <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
-              <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
-              <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+          <div className="absolute -bottom-5 left-4 right-4 rounded-lg border border-white/10 bg-slate-950/90 p-4 shadow-xl shadow-slate-950/40 backdrop-blur">
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
             </div>
-            <div className="text-green-400 mb-1">
-              $ <span className="text-white">whoami</span>
-            </div>
-            <div className="text-blue-400 mb-1">
-              Alex Rivera — Full Stack Developer
-            </div>
-
-            <div className="text-slate-500 mb-2">
-              5+ yrs · Next.js · MERN · React.js
-            </div>
-            <div className="flex items-center gap-1 text-green-400">
-              <span>$</span>
-              <span className="text-white animate-pulse">_</span>
-            </div>
+            <p className="mt-3 font-mono text-sm text-slate-300">
+              <span className="text-emerald-300">$</span> building scalable MERN products
+            </p>
           </div>
-
-          {/* right badge area */}
-
-          <div className="absolute top-10 left-36 rounded-full bg-[#1e293b] px-5 py-1 text-xs font-medium border border-[#E2E8F0] flex items-center gap-2">
-            <div className="w-2 h-2 bg-blue-600 rounded-full"></div> Next.js
-          </div>
-
-          <div className="absolute top-10 right-36 rounded-full bg-[#1e293b] px-5 py-1 text-xs font-medium border border-[#E2E8F0] flex items-center gap-2">
-            <div className="w-2 h-2 bg-blue-600 rounded-full"></div> React
-          </div>
-
-          <div className="absolute -left-6 top-36 rounded-full bg-[#1e293b] px-5 py-1 text-xs font-medium border border-[#E2E8F0] flex items-center gap-2">
-            <div className="w-2 h-2 bg-blue-600 rounded-full"></div> React
-          </div>
-
-          <div className="absolute -left-10 top-68 rounded-full bg-[#1e293b] px-5 py-1 text-xs font-medium border border-[#E2E8F0] flex items-center gap-2">
-            <div className="w-2 h-2 bg-blue-600 rounded-full"></div> Mongodb
-          </div>
-          <div className="absolute -left-10 bottom-36 rounded-full bg-[#1e293b] px-5 py-1 text-xs font-medium border border-[#E2E8F0] flex items-center gap-2">
-            <div className="w-2 h-2 bg-blue-600 rounded-full"></div> Tailwind CSS
-          </div>
-
-
-        </div>
+        </motion.div>
       </div>
-
-      {/* corner layer */}
     </section>
   );
 };
